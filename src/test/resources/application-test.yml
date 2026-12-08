@@ -1,3 +1,8 @@
 springdoc:
   api-docs:
     enabled: true
+
+app:
+  media:
+    root: ${java.io.tmpdir}/naju-test-media
+    max-file-size: 1MB

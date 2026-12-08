@@ -62,3 +62,9 @@ management:
   endpoint:
     health:
       show-details: never
+
+app:
+  media:
+    root: ./data/media
+    public-url: http://localhost:8080
+    max-file-size: 10MB
