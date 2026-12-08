@@ -18,9 +18,10 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNotNull
 
 class StampApiTest : IntegrationTest() {
-    private val userId = UUID.randomUUID()
+    private val userId by lazy { createUser() }
 
     @Test
     fun `공개 카테고리는 순서대로 공개 스탬프 수와 함께 준다`() {
@@ -95,6 +96,7 @@ class StampApiTest : IntegrationTest() {
     @Test
     fun `같은 QR을 동시에 두 번 찍어도 기록은 하나다`() {
         val qrCode = stamp(category("history", "역사"), "금성관").get("qrCode").asString()
+        assertNotNull(userId)
         val start = CountDownLatch(1)
         val pool = Executors.newFixedThreadPool(2)
 
