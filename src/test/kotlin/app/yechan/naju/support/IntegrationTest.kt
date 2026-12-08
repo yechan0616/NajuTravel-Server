@@ -15,7 +15,7 @@ import java.util.UUID
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
-@Import(TestcontainersConfiguration::class)
+@Import(TestcontainersConfiguration::class, FakeAppleConfiguration::class)
 abstract class IntegrationTest {
     @Autowired
     protected lateinit var mockMvc: MockMvc

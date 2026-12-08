@@ -71,3 +71,15 @@ app:
     root: ./data/media
     public-url: http://localhost:8080
     max-file-size: 10MB
+  auth:
+    apple:
+      issuer: https://appleid.apple.com
+      jwk-set-uri: https://appleid.apple.com/auth/keys
+      audiences:
+        - app.yechan.naju
+    user-session:
+      idle-timeout: 30d
+      absolute-timeout: 180d
+    admin-session:
+      idle-timeout: 1d
+      absolute-timeout: 7d

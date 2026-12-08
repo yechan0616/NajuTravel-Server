@@ -6,3 +6,7 @@ app:
   media:
     root: ${java.io.tmpdir}/naju-test-media
     max-file-size: 1MB
+  auth:
+    apple:
+      audiences:
+        - app.yechan.naju.test

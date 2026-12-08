@@ -1,4 +1,6 @@
 spring:
+  config:
+    import: optional:file:deploy/.env[.properties]
   docker:
     compose:
       file: deploy/compose.local.yaml
@@ -9,3 +11,15 @@ springdoc:
     enabled: true
   swagger-ui:
     enabled: true
+
+app:
+  auth:
+    apple:
+      audiences:
+        # Expo Go signs in with its own bundle id; never allow it outside local development.
+        - host.exp.Exponent
+        - app.yechan.naju
+  admin:
+    bootstrap:
+      email: ${APP_ADMIN_BOOTSTRAP_EMAIL:}
+      password: ${APP_ADMIN_BOOTSTRAP_PASSWORD:}
