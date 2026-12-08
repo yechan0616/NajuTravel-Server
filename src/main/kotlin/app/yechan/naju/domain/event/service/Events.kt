@@ -8,10 +8,9 @@ import app.yechan.naju.domain.event.exception.EventErrorCode
 import app.yechan.naju.domain.event.repository.EventRepository
 import app.yechan.naju.domain.media.dto.AssetResponse
 import app.yechan.naju.domain.media.service.MediaAssets
+import app.yechan.naju.global.common.request.requireRevision
 import app.yechan.naju.global.common.response.PageResponse
 import app.yechan.naju.global.error.BusinessException
-import app.yechan.naju.global.error.CommonErrorCode
-import app.yechan.naju.global.error.FieldViolation
 import org.springframework.data.domain.PageRequest
 import org.springframework.data.domain.Sort
 import org.springframework.stereotype.Service
@@ -79,12 +78,7 @@ class Events(
         id: UUID,
         request: SaveEventRequest,
     ): AdminEventResponse {
-        val revision =
-            request.revision
-                ?: throw BusinessException(
-                    CommonErrorCode.INVALID_INPUT,
-                    violations = listOf(FieldViolation("revision", "must not be null")),
-                )
+        val revision = requireRevision(request.revision)
         val event = require(id)
         if (event.revision != revision) throw BusinessException(EventErrorCode.EVENT_REVISION_CONFLICT)
         validate(request)
