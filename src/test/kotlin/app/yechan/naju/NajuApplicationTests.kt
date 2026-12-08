@@ -24,6 +24,21 @@ class NajuApplicationTests : IntegrationTest() {
     }
 
     @Test
+    fun `OpenAPI 명세는 Kotlin 이름과 null 여부를 그대로 반영한다`() {
+        mockMvc.get("/v3/api-docs").andExpect {
+            status { isOk() }
+            jsonPath("$.components.schemas.AdminEventResponse.properties.isVisible") { exists() }
+            jsonPath("$.components.schemas.AdminEventResponse.properties.visible") { doesNotExist() }
+            jsonPath(
+                "$.components.schemas.UserSessionResponse.required",
+            ) { value(org.hamcrest.Matchers.hasItem("isNewUser")) }
+            jsonPath("$.components.schemas.EventResponse.required") {
+                value(org.hamcrest.Matchers.not(org.hamcrest.Matchers.hasItem("location")))
+            }
+        }
+    }
+
+    @Test
     fun `test 프로필에서는 OpenAPI 명세를 그룹별로 제공한다`() {
         listOf("public", "app", "admin").forEach { group ->
             mockMvc.get("/v3/api-docs/$group").andExpect {
