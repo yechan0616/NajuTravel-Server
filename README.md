@@ -18,8 +18,6 @@ Backend API server for NajuTravel. For the project overview, see [NajuTravel-cli
 
 ## Architecture
 
-> Diagram: TODO
-
 A single Spring Boot app serves two clients: the Expo mobile app and the Next.js admin web. The code is split into domain packages (`auth`, `user`, `event`, `stamp`, `banner`, `media`), each layered `controller → service → repository / entity`. APIs are grouped by access level: `public` (no auth), app session (`auth`, `me`), and `admin`.
 
 ## Technical Highlights
@@ -77,8 +75,6 @@ NajuTravel의 백엔드 API 서버입니다. 프로젝트 소개는 [NajuTravel-
 | 기타 | springdoc-openapi, Nimbus JOSE, Argon2id(Bouncy Castle), JUnit 5, Testcontainers, ArchUnit, Spotless(ktlint) |
 
 ## 아키텍처
-
-> 다이어그램: TODO
 
 Spring Boot 앱 하나가 Expo 모바일 앱과 Next.js 관리자 웹을 함께 받습니다. 코드는 도메인 패키지(`auth`, `user`, `event`, `stamp`, `banner`, `media`)로 나누고, 각 도메인은 `controller → service → repository / entity` 순서로 계층을 나눴습니다. API는 접근 권한에 따라 `public`(인증 없음), 앱 세션(`auth`, `me`), `admin`으로 구분합니다.
 
