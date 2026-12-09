@@ -9,7 +9,7 @@ Backend API server for NajuTravel. For the project overview, see [NajuTravel-cli
 | Language | Kotlin 2.3, Java 25 |
 | Framework | Spring Boot 4.1, Spring Security, Spring Data JPA |
 | Database | PostgreSQL 18, Flyway |
-| Infra & Deployment | Docker Compose (local PostgreSQL) · Deployment: TODO |
+| Infra | Docker Compose (local PostgreSQL) |
 | Etc. | springdoc-openapi, Nimbus JOSE, Argon2id (Bouncy Castle), JUnit 5, Testcontainers, ArchUnit, Spotless (ktlint) |
 
 ## Architecture
